@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+  <title>像素拳皇 Demo</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; height: 100%; background: #0a0810; overflow: hidden;
+      font-family: "Courier New", monospace; color: #eee;
+    }
+    #wrap {
+      position: fixed; inset: 0; display: flex;
+      align-items: center; justify-content: center;
+    }
+    #game {
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+      background: #000;
+      display: block;
+    }
+    /* DOM overlay for menus (crisp CJK text) */
+    #ui {
+      position: fixed; inset: 0; pointer-events: none;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .panel {
+      pointer-events: auto;
+      background: rgba(12, 8, 20, 0.92);
+      border: 2px solid #6a4a8a;
+      padding: 22px 30px;
+      text-align: center;
+      min-width: 260px;
+      box-shadow: 0 0 0 4px #1a1024, 0 8px 30px rgba(0,0,0,0.6);
+    }
+    .title {
+      font-size: 26px; letter-spacing: 2px; color: #ffd24a;
+      text-shadow: 2px 2px 0 #7a1010; margin-bottom: 6px;
+    }
+    .sub { font-size: 12px; color: #a89ac0; margin-bottom: 18px; }
+    .btn {
+      display: block; width: 100%; margin: 8px 0; padding: 10px;
+      background: #2a1e3a; border: 2px solid #6a4a8a; color: #eee;
+      font-family: inherit; font-size: 15px; cursor: pointer;
+    }
+    .btn:hover { background: #4a3468; border-color: #ffd24a; color: #fff; }
+    .btn.small { font-size: 12px; padding: 7px; }
+    .row { display: flex; gap: 8px; }
+    .row .btn { flex: 1; }
+    .code {
+      font-size: 30px; letter-spacing: 6px; color: #7aff7a;
+      font-weight: bold; margin: 8px 0;
+    }
+    .url { font-size: 11px; color: #8fd0ff; word-break: break-all; margin: 6px 0; }
+    input {
+      width: 100%; padding: 8px; font-family: inherit; font-size: 18px;
+      text-transform: uppercase; text-align: center; letter-spacing: 4px;
+      background: #1a1024; border: 2px solid #6a4a8a; color: #fff; margin: 6px 0;
+    }
+    .hint { font-size: 10px; color: #776a90; margin-top: 12px; line-height: 1.5; }
+    .hidden { display: none !important; }
+    #touch { position: fixed; inset: 0; pointer-events: none; }
+  </style>
+</head>
+<body>
+  <div id="wrap"><canvas id="game"></canvas></div>
+  <div id="ui"><div id="menu"></div></div>
+  <script type="module" src="/main.js"></script>
+</body>
+</html>
